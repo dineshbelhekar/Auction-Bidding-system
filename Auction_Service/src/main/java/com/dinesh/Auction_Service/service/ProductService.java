@@ -26,7 +26,6 @@ public class ProductService {
 
             String id = (String) auth.getPrincipal();
             product.setSellerId(Integer.parseInt(id));
-            System.out.println(id);
             productRepository.save(product);
 
         } catch (Exception e) {
