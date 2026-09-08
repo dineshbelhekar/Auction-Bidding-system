@@ -1,4 +1,8 @@
 package com.dinesh.Wallet_Service.controller;
 
-public class Wallet {
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class WalletController{
+
 }
