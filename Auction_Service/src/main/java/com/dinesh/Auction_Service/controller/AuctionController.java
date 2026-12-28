@@ -19,22 +19,28 @@ public class AuctionController {
     }
 
     @PostMapping("/create/{id}")
-    public ResponseEntity<String> createAuction(
+    public ResponseEntity<Void> createAuction(
             @RequestBody Auctions auction,
-            @PathVariable int id){
+            @PathVariable Integer id){
         auctionService.saveNewAuction(id,auction);
-        return new ResponseEntity<>("Auction Created Successfully", HttpStatus.OK);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteAuction(@PathVariable int id){
+    public ResponseEntity<Void> deleteAuction(@PathVariable int id){
         auctionService.deleteAuction(id);
-        return new ResponseEntity<>("Auction Successfully deleted",HttpStatus.OK);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
     @GetMapping("/getall")
-    public ResponseEntity<List<Auctions>> getByUserID(){
-        List<Auctions> list = auctionService.getAuctions();
+    public ResponseEntity<List<Auctions>> getAuctions(){
+        List<Auctions> list = auctionService.getAuctionBySellerId();
         return new ResponseEntity<>(list, HttpStatus.FOUND);
+    }
+
+    @PostMapping("/register/{auctionid}")
+    public ResponseEntity<Void> register(@PathVariable int auctionid){
+        auctionService.registerAuction(auctionid);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 }

@@ -11,7 +11,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ProductException.class)
     public ResponseEntity<String> handleProductException(ProductException ex){
-
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(ex.getMessage());
@@ -20,7 +19,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AuctionException.class)
     public ResponseEntity<String> handleAuctionException(AuctionException ex){
-
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(ex.getMessage());

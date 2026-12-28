@@ -4,7 +4,10 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
-import java.sql.Timestamp;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -13,28 +16,31 @@ public class Auctions {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Integer Id;
 
     @Column(nullable = false)
     private Integer sellerID;
 
-    private Double basePrice;
+    private BigDecimal basePrice;
 
-    private Double currentPrice;
+    private BigDecimal currentPrice;
 
-    private Timestamp startTime;
+    private LocalDateTime startTime;
 
-    private Timestamp endTime;
+    private LocalDateTime endTime;
 
     private Boolean status;
 
     private Integer winnerId;
 
     @CreationTimestamp
-    private Timestamp createdAt;
+    private LocalDateTime createdAt;
 
     @OneToOne
     @JoinColumn(name = "product_id", nullable = false, unique = true)
     private Product product;
+
+    @OneToMany(mappedBy = "auctions", cascade = CascadeType.ALL)
+    private List<AuctionRegistration> registrations = new ArrayList<>();
 
 }
