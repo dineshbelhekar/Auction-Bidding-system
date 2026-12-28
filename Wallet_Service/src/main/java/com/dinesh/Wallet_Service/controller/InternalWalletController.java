@@ -1,8 +1,7 @@
 package com.dinesh.Wallet_Service.controller;
 
-import com.dinesh.Wallet_Service.dto.FundsRequestDTO;
+import com.dinesh.Wallet_Service.dto.FundsRequest;
 import com.dinesh.Wallet_Service.service.WalletService;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,33 +19,33 @@ public class InternalWalletController {
     }
 
     @PostMapping("/reserve")
-    public ResponseEntity<HttpStatus> reserve(@RequestBody FundsRequestDTO fundsRequest){
+    public ResponseEntity<Void> reserve(@RequestBody FundsRequest fundsRequest){
         walletService.reserveFunds(fundsRequest);
-        return new ResponseEntity<>(HttpStatus.OK);
+        return ResponseEntity.ok().build();
     }
 
     @PostMapping("/credit")
-    public ResponseEntity<HttpStatus> credit(@RequestBody FundsRequestDTO fundsRequest){
+    public ResponseEntity<Void> credit(@RequestBody FundsRequest fundsRequest){
         walletService.creditFunds(fundsRequest);
-        return new ResponseEntity<>(HttpStatus.OK);
+        return ResponseEntity.ok().build();
     }
 
     @PostMapping("/release")
-    public ResponseEntity<HttpStatus> release(@RequestBody FundsRequestDTO fundsRequest){
+    public ResponseEntity<Void> release(@RequestBody FundsRequest fundsRequest){
         walletService.releaseFunds(fundsRequest);
-        return new ResponseEntity<>(HttpStatus.OK);
+        return ResponseEntity.ok().build();
     }
 
     @PostMapping("/settle")
-    public ResponseEntity<HttpStatus> settle(@RequestBody FundsRequestDTO fundsRequest){
+    public ResponseEntity<Void> settle(@RequestBody FundsRequest fundsRequest){
         walletService.settleFunds(fundsRequest);
-        return new ResponseEntity<>(HttpStatus.OK);
+        return ResponseEntity.ok().build();
     }
 
     @PostMapping("/refund")
-    public ResponseEntity<HttpStatus> refund(@RequestBody FundsRequestDTO fundsRequest){
+    public ResponseEntity<Void> refund(@RequestBody FundsRequest fundsRequest){
         walletService.refund(fundsRequest);
-        return new ResponseEntity<>(HttpStatus.OK);
+        return ResponseEntity.ok().build();
     }
 
 }

@@ -28,7 +28,7 @@ public class WalletController{
     }
 
     @PutMapping("/withdraw")
-    public ResponseEntity<?> withdraw(@PathVariable BigDecimal amount){
+    public ResponseEntity<Void> withdraw(@PathVariable BigDecimal amount){
         walletService.withdrawFunds(amount);
         return new ResponseEntity<>(HttpStatus.OK);
     }

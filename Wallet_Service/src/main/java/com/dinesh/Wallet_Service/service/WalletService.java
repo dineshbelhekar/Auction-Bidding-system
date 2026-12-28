@@ -1,6 +1,6 @@
 package com.dinesh.Wallet_Service.service;
 
-import com.dinesh.Wallet_Service.dto.FundsRequestDTO;
+import com.dinesh.Wallet_Service.dto.FundsRequest;
 import com.dinesh.Wallet_Service.entity.Wallet;
 import com.dinesh.Wallet_Service.entity.WalletTransaction;
 import com.dinesh.Wallet_Service.enums.TransactionStatus;
@@ -67,7 +67,7 @@ public class WalletService {
 
 
     @Transactional
-    public void reserveFunds(FundsRequestDTO request) {
+    public void reserveFunds(FundsRequest request) {
         Wallet wallet = getWallet(request.getUserId());
 
         if (!isValidTransaction(wallet.getId(), request.getReferenceId())){
@@ -106,7 +106,7 @@ public class WalletService {
     }
 
     @Transactional
-    public void creditFunds(FundsRequestDTO request) {
+    public void creditFunds(FundsRequest request) {
 
         Wallet wallet = getWallet(request.getUserId());
 
@@ -133,7 +133,7 @@ public class WalletService {
     }
 
     @Transactional
-    public void releaseFunds(FundsRequestDTO request) {
+    public void releaseFunds(FundsRequest request) {
 
         Wallet wallet = getWallet(request.getUserId());
 
@@ -165,7 +165,7 @@ public class WalletService {
 
 
     @Transactional
-    public void settleFunds(FundsRequestDTO request) {
+    public void settleFunds(FundsRequest request) {
 
         Wallet wallet = getWallet(request.getUserId());
 
@@ -202,7 +202,7 @@ public class WalletService {
     }
 
     @Transactional
-    public void refund(FundsRequestDTO request) {
+    public void refund(FundsRequest request) {
 
         Wallet wallet = getWallet(request.getUserId());
 
