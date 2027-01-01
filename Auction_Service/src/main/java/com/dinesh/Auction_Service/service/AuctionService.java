@@ -40,7 +40,7 @@ public class AuctionService {
 
 
     @Transactional
-    public void saveNewAuction(int id, Auctions auction) {
+    public void saveNewAuction(Integer id, Auctions auction) {
         try {
             Product product = productService.getById(id);
             auction.setProduct(product);
@@ -52,7 +52,7 @@ public class AuctionService {
     }
 
     @Transactional
-    public void deleteAuction(int id) {
+    public void deleteAuction(Integer id) {
         try{
             auctionRepository.deleteById(id);
         } catch (AuctionException e) {
@@ -109,4 +109,12 @@ public class AuctionService {
         registrationRepository.save(auctionRegistration);
     }
 
+    public List<Auctions> findEndedAuction() {
+        return auctionRepository.findByEndTimeBeforeAndWinnerDeclaredFalse(LocalDateTime.now());
+    }
+
+    @Transactional
+    public void declareWinner(Integer auctionId) {
+        auctionRepository.updateWinnerDeclared(auctionId);
+    }
 }
