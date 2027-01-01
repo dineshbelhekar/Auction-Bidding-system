@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -111,7 +112,6 @@ public class BidService {
         response.setBidId(bid.getId());
         response.setAmount(bid.getAmount());
         response.setAuctionId(bid.getAuctionId());
-        response.setStatus(bid.getStatus());
         response.setCreatedAt(bid.getCreatedAt());
 
         return response;
@@ -129,7 +129,6 @@ public class BidService {
         response.setAmount(bid.getAmount());
         response.setAuctionId(bid.getAuctionId());
         response.setCreatedAt(bid.getCreatedAt());
-        response.setStatus(bid.getStatus());
         return response;
     }
 
@@ -140,7 +139,6 @@ public class BidService {
         response.setAuctionId(bid.getAuctionId());
         response.setAmount(bid.getAmount());
         response.setCreatedAt(bid.getCreatedAt());
-        response.setStatus(bid.getStatus());
 
         return response;
     }
@@ -160,4 +158,35 @@ public class BidService {
     }
 
 
+    public BidResponse getAuctionHighestBids(Integer auctionid) {
+
+            Optional<Bid> optional = bidRepository.findTopByAuctionIdOrderByAmountDesc(auctionid);
+
+            if(optional.isEmpty()){
+                return null;
+            }
+            Bid bid = optional.get();
+
+            BidResponse response = new BidResponse();
+
+            response.setBidId(bid.getUserId());
+            response.setAuctionId(bid.getAuctionId());
+            response.setCreatedAt(bid.getCreatedAt());
+            response.setAmount(bid.getAmount());
+
+            return response;
+    }
+
+    public List<BidResponse> getAuctionsHighestBidList(List<Integer> auctionids) {
+
+        List<BidResponse> bidResponsesList = new ArrayList<>();
+        for(Integer id: auctionids){
+            BidResponse bid = getAuctionHighestBids(id);
+            if(bid == null){
+                continue;
+            }
+            bidResponsesList.add(bid);
+        }
+        return bidResponsesList;
+    }
 }
