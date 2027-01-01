@@ -23,15 +23,11 @@ public class Auctions {
 
     private BigDecimal basePrice;
 
-    private BigDecimal currentPrice;
-
     private LocalDateTime startTime;
 
     private LocalDateTime endTime;
 
-    private Boolean status;
-
-    private Integer winnerId;
+    private Boolean winnerDeclared = Boolean.FALSE;
 
     @CreationTimestamp
     private LocalDateTime createdAt;
