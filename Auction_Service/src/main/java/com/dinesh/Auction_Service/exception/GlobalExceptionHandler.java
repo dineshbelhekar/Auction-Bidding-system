@@ -24,5 +24,21 @@ public class GlobalExceptionHandler {
                 .body(ex.getMessage());
     }
 
+    @ExceptionHandler(BidServiceException.class)
+    public ResponseEntity<String> handleBidServiceException(BidServiceException ex){
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(ex.getMessage());
+    }
+
+
+    @ExceptionHandler(WalletServiceException.class)
+    public ResponseEntity<String> handleWalletServiceException(WalletServiceException ex){
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(ex.getMessage());
+    }
+
+
 
 }
