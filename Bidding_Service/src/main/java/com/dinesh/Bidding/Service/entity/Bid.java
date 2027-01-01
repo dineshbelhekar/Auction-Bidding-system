@@ -13,6 +13,13 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
+@Table(
+        indexes = {
+                @Index(name = "idx_bid_auction", columnList = "auction_id"),
+                @Index(name = "idx_bid_user", columnList = "user_id"),
+                @Index(name = "idx_bid_amount", columnList = "amount")
+        }
+)
 public class Bid {
 
     @Id
