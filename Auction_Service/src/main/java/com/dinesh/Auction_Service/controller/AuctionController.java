@@ -27,7 +27,7 @@ public class AuctionController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteAuction(@PathVariable int id){
+    public ResponseEntity<Void> deleteAuction(@PathVariable Integer id){
         auctionService.deleteAuction(id);
         return new ResponseEntity<>(HttpStatus.OK);
     }
