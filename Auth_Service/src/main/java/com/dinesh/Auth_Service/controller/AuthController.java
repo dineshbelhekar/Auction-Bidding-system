@@ -30,7 +30,7 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<HttpStatus> signUp(@RequestBody User user){
+    public ResponseEntity<Void> signUp(@RequestBody User user){
         authService.saveNewUser(user);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
@@ -43,7 +43,7 @@ public class AuthController {
     }
 
     @PostMapping("/getotp")
-    public ResponseEntity<HttpStatus> getOTP(@RequestBody EmailRequestDTO emailRequestDTO){
+    public ResponseEntity<Void> getOTP(@RequestBody EmailRequestDTO emailRequestDTO){
         otpService.generateOtp(emailRequestDTO.getEmail());
        return new ResponseEntity<>(HttpStatus.OK);
     }
